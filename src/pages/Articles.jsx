@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useOutletContext } from "react-router";
 import { API_URL } from "../constants.js";
 import EtatRequete from "../components/EtatRequete.jsx";
 import BarreRecherche from "../components/BarreRecherche.jsx";
@@ -6,6 +7,7 @@ import ListeArticles from "../components/ListeArticles.jsx";
 // TODO(P402) : Étape 4 puis 5.
 // Liste des articles chargés depuis l'API, avec recherche.
 export default function Articles() {
+  const { favoris, basculerFavori } = useOutletContext();
   const [articles, setArticles] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
@@ -41,8 +43,8 @@ export default function Articles() {
       <BarreRecherche valeur={recherche} onChangement={setRecherche} />
       <ListeArticles
         articles={articlesFiltres}
-        favoris={[]}
-        onBasculerFavori={() => {}}
+        favoris={favoris}
+        onBasculerFavori={basculerFavori}
       />
     </EtatRequete>
   );

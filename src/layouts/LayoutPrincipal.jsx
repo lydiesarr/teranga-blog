@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
 // TODO(P501) : Étape 5 (chapitre 5).
 // Mise en page partagée : barre de navigation (NavLink) + zone de page (Outlet).
@@ -5,6 +6,15 @@ import { Link, NavLink, Outlet } from "react-router";
 // Le logo est fourni : public/logo-teranga-blog.png, servi à l'adresse /logo-teranga-blog.png.
 // Affiche-le dans la barre de navigation (balise img avec un texte alternatif), avec un Link vers l'accueil.
 export default function LayoutPrincipal() {
+  const [favoris, setFavoris] = useState([]);
+
+  function basculerFavori(idArticle) {
+    setFavoris((actuels) =>
+      actuels.includes(idArticle)
+        ? actuels.filter((id) => id !== idArticle)
+        : [...actuels, idArticle]
+    );
+  }
   return (
     <>
       <header>
@@ -19,7 +29,7 @@ export default function LayoutPrincipal() {
         </nav>
       </header>
       <main>
-        <Outlet />
+        <Outlet  context={{ favoris, basculerFavori }} />
       </main>
     </>
   );
